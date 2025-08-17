@@ -56,7 +56,7 @@
                 <span class="text-white font-extrabold text-[20px]">Tabungan</span>
             </div>
         </a>
-        <a href="/daftar-anggota"
+        <a href="/products"
             class="relative bg-white w-[228px] h-[291px] rounded-xl shadow-[14px_14px_34px_14px_rgba(0,0,0,0.18)] ring-1 ring-white/[0.05] flex flex-col items-center justify-between p-5 group
            transform transition-all duration-300 hover:scale-105 hover:shadow-[20px_20px_40px_14px_rgba(0,0,0,0.25)]">
             <div class="flex-grow flex items-center justify-center">
