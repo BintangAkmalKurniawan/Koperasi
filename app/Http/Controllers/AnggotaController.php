@@ -78,4 +78,13 @@ class AnggotaController extends Controller
 
         return view('User.detail-anggota', compact('item'));
     }
+
+    public function search($id_user)
+    {
+        $anggota = User::where('id_user', $id_user)->first();
+        if ($anggota) {
+            return response()->json($anggota);
+        }
+        return response()->json(['message' => 'Data tidak ditemukan'], 404);
+    }
 }

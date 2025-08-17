@@ -34,6 +34,13 @@ return new class extends Migration
 
     public function down(): void
     {
+        Schema::table('simpanan', function (Blueprint $table) {
+            $table->dropForeign(['id_user']);
+        });
+        Schema::table('riwayat_simpanans', function (Blueprint $table) {
+            $table->dropForeign(['id_user']);
+        });
+        
         Schema::dropIfExists('simpanan');
     }
 };

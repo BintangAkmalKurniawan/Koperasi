@@ -8,7 +8,8 @@ use App\Http\Controllers\Dashboard;
 use App\Http\Controllers\SimpananController;
 use App\Http\Controllers\DashboardAnggotaController;
 use App\Http\Controllers\JualBeliAnggotaController;
-use App\Http\Controllers\ProdukAnggotaController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ProductImageController;
 use App\Http\Controllers\ProfilAnggotaController;
 use App\Http\Controllers\ShuAnggotaController;
 use App\Http\Controllers\SimpananAnggotaController;
@@ -35,8 +36,32 @@ Route::post('/simpanan', [SimpananController::class, 'store'])->name('simpanan.s
 
 Route::get('/dashboardAnggota', [DashboardAnggotaController::class, 'index'])->name('dashboardAnggota');
 Route::get('/jualbeliAnggota', [JualBeliAnggotaController::class, 'index'])->name('jualbeliAnggota');
-Route::get('/produkAnggota', [ProdukAnggotaController::class, 'index'])->name('produkAnggota');
+Route::get('/produkAnggota', [ProductController::class, 'index'])->name('produkAnggota');
 Route::get('/profilAnggota', [ProfilAnggotaController::class, 'index'])->name('profilAnggota');
 Route::get('/shuAnggota', [ShuAnggotaController::class, 'index'])->name('shuAnggota');
 Route::get('/simpananAnggota', [SimpananAnggotaController::class, 'index'])->name('simpananAnggota');
 Route::get('/tabunganAnggota', [TabunganAnggotaController::class, 'index'])->name('tabunganAnggota');
+
+
+// ROUTE GAMBAR PRODUK
+
+Route::delete('products/{product}/images/{image}', [ProductImageController::class, 'destroy'])
+    ->name('products.images.destroy');
+Route::post('products/{product}/images/{image}/thumbnail', [ProductImageController::class, 'setThumbnail'])
+    ->name('products.images.thumbnail');
+
+
+// ROUTE TRASH & RESTORE PRODUK
+
+Route::get('/products/trash', [ProductController::class, 'trash'])->name('products.trash');
+Route::post('/products/{id}/restore', [ProductController::class, 'restore'])->name('products.restore');
+Route::delete('/products/{id}/force-delete', [ProductController::class, 'forceDelete'])->name('products.forceDelete');
+
+
+// RESOURCE PRODUK
+
+Route::resource('products', ProductController::class);
+
+
+// API PENCARIAN ANGGOTA
+Route::get('/anggota/search/{nik}', [AnggotaController::class, 'search']);
